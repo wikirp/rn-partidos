@@ -68,7 +68,7 @@ export default function Home() {
       // 3. Apagamos la carga y mostramos el resultado
       setResultado(prediccionFinal);
       setEntrenando(false);
-    }, 400);
+    }, 2000);
   };
 
   return (
