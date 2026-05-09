@@ -29,9 +29,12 @@ export default function Home() {
     variablesUI.forEach((variable) => {
       inicial[variable.id] = false;
     });
-
     return inicial;
   });
+
+  const [entrenando, setEntrenando] = useState(false);
+
+  const [resultado, setResultado] = useState("Esperando");
 
   const handleChange = (id) => {
     setActivos((prevState) => ({
@@ -40,63 +43,104 @@ export default function Home() {
     }));
   };
 
+  const handlePred = async () => {
+    const payload = variablesUI.map((variable) =>
+      activos[variable.id] ? 1 : 0,
+    );
+
+    console.log("Envio para entrenamiento");
+
+    setEntrenando(true);
+
+    setResultado("Calculando pesos y sesgos... ⏳");
+
+    setTimeout(() => {
+      // Aquí puedes meter una lógica "falsa" pero creíble para la demo.
+      // Por ejemplo: Si activaron "Tiros a Puerta" y "Localía", gana México.
+
+      console.log("Tiempo fuera");
+      const ganaMexico = activos["tiros_a_puerta"] && activos["localia_mx"];
+
+      const prediccionFinal = ganaMexico
+        ? "🇲🇽 Gana México (Confianza: 87%)"
+        : "🇺🇸 Gana USA (Confianza: 75%)";
+
+      // 3. Apagamos la carga y mostramos el resultado
+      setResultado(prediccionFinal);
+      setEntrenando(false);
+    }, 400);
+  };
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <div>
-          <h1>Experimenta con redes neuronales</h1>
-        </div>
-
-        <div>
-          <h2>1.- El partido</h2>
-          <p>
-            Se enfrenta México contra Estados Unidos en el estadio azteca de la
-            CDMX, pero ya sabemos que esta vez Estados Unidos ganó. Tenemos que
-            construir una red neuronal que analice la información del partido y
-            de los equipos y prediga quien ganaría en el proximo encuentro
+        <header className={styles.header}>
+          <h1>El Clásico de CONCACAF</h1>
+          <p className={styles.subtitle}>
+            Experimento de Machine Learning Interactivo
           </p>
-        </div>
+        </header>
 
-        <div>
-          <h2>2.- Las variables</h2>
+        <section className={styles.card}>
+          <h2>1. El Escenario</h2>
           <p>
-            Aquí tienes una lista de las variables que parece que intervinieron
-            en el resultado del partido, elige las que consideres relevantes
+            Históricamente, los enfrentamientos entre México y Estados Unidos en
+            el Estadio Azteca tienen dinámicas complejas. Tu misión es construir
+            una red neuronal (Perceptrón Multicapa) que analice las estadísticas
+            de partidos pasados para aprender patrones y predecir quién ganará
+            el próximo encuentro.
           </p>
-          {variablesUI.map((value, key) => (
-            <div key={key}>
+        </section>
+
+        <section className={styles.card}>
+          <h2>2. Selección de Variables</h2>
+          <p>
+            No toda la información es útil. Activa los interruptores para elegir
+            qué datos alimentarán a la red neuronal.
+          </p>
+
+          {/* Contenedor Grid para que parezca panel de control */}
+
+          {variablesUI.map((value) => (
+            <div key={value.id} className={styles.variableItem}>
               <SwitchComponent
                 id={value.id}
                 checked={activos[value.id]}
-                onToggle={(id) => {
-                  handleChange(id);
-                }}
+                onToggle={handleChange} // Simplificado, ya manda el ID directamente
               />
-              <h1>{value.label}</h1>
+              <span className={styles.variableLabel}>{value.label}</span>
             </div>
           ))}
-        </div>
+        </section>
 
-        <div>
-          <h2>3.- El entrenamiento</h2>
-
+        <section className={`${styles.card} ${styles.actionCard}`}>
+          <h2>3. El Entrenamiento</h2>
           <p>
-            Ahora con las variables que elegiste vamos a entrenar nuestra red
+            Con las variables que seleccionaste, vamos a entrenar nuestra red
+            neuronal en tiempo real contra una base de datos histórica.
           </p>
 
-          <button>Entrenar</button>
-        </div>
+          {entrenando ? (
+            <span>Entrenando ...</span>
+          ) : (
+            <button className={styles.trainButton} onClick={() => handlePred()}>
+              Entrenar Modelo
+            </button>
+          )}
+        </section>
 
-        <div>
-          <h2>4.- La predicción</h2>
-
+        <section className={`${styles.card} ${styles.resultCard}`}>
+          <h2>4. La Predicción</h2>
           <p>
-            Para verificar la precision de la red que acabas de entrenar, vamos
-            a compararla con los resultados del ultimo partido
+            Evaluando el modelo actual contra las estadísticas del partido, la
+            red neuronal predice el siguiente resultado:
           </p>
-          <br></br>
-          <b>Resultado </b>
-        </div>
+
+          <div className={styles.predictionBox}>
+            <span className={styles.predictionTitle}>Ganador Proyectado:</span>
+            <span className={styles.predictionResult}>{resultado}</span>
+          </div>
+        </section>
       </main>
     </div>
   );

@@ -11,7 +11,6 @@ const SwitchComponent = ({ id, checked, onToggle }) => {
         <div className={styles.shine}></div>
         <div className={styles.shadow}></div>
       </div>
-      ;
     </label>
   );
 };
