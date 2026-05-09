@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "REl Clásico de CONCACAF",
+  title: "El Clásico de CONCACAF",
   description: "Experimento de Machine Learning Interactivo",
 };
 
